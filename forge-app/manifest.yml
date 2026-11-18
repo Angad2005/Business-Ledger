@@ -1,0 +1,755 @@
+# PromiseLedger — Atlassian Forge manifest
+# Validate with: forge lint  /  deploy with: forge deploy -e development
+# See docs/architecture/forge-deployment-model.md for module rationale.
+
+app:
+  id: ari:cloud:ecosystem::app/2845b1f6-4a82-4547-a890-22e1149428f2
+  runtime:
+    name: nodejs22.x
+  storage:
+    entities:
+      - name: commitments
+        attributes:
+          title:
+            type: string
+          description:
+            type: string
+          accountId:
+            type: string
+          ownerAccountId:
+            type: string
+          promisedBy:
+            type: string
+          dueAt:
+            type: string
+          status:
+            type: string
+          riskLevel:
+            type: string
+          evidenceIds:
+            type: any
+          relatedWorkIds:
+            type: any
+          sourceRef:
+            type: string
+          sourceUrl:
+            type: string
+          createdBy:
+            type: string
+          version:
+            type: integer
+        indexes:
+          - name: by-account
+            partition:
+              - accountId
+            range:
+              - status
+          - name: by-status
+            partition:
+              - status
+            range:
+              - createdBy
+          - name: by-due
+            range:
+              - dueAt
+          - name: by-risk
+            partition:
+              - riskLevel
+            range:
+              - status
+          - createdBy
+      - name: accounts
+        attributes:
+          name:
+            type: string
+          domain:
+            type: string
+          externalRef:
+            type: string
+          tier:
+            type: string
+          ownerAccountId:
+            type: string
+        indexes:
+          - name: by-name
+            partition:
+              - name
+            range:
+              - tier
+          - name
+      - name: evidence
+        attributes:
+          commitmentId:
+            type: string
+          source:
+            type: string
+          sourceId:
+            type: string
+          sourceUrl:
+            type: string
+          excerpt:
+            type: string
+          sourceUpdatedAt:
+            type: string
+          capturedAt:
+            type: string
+          evidenceType:
+            type: string
+          verificationStatus:
+            type: string
+        indexes:
+          - name: by-commitment
+            partition:
+              - commitmentId
+            range:
+              - capturedAt
+      - name: related-work
+        attributes:
+          commitmentId:
+            type: string
+          product:
+            type: string
+          sourceId:
+            type: string
+          title:
+            type: string
+          status:
+            type: string
+          assigneeAccountId:
+            type: string
+          dueAt:
+            type: string
+          url:
+            type: string
+          isBlocked:
+            type: boolean
+        indexes:
+          - name: by-commitment
+            partition:
+              - commitmentId
+            range:
+              - sourceId
+      - name: risk-snapshots
+        attributes:
+          commitmentId:
+            type: string
+          level:
+            type: string
+          reasons:
+            type: any
+          evaluatedAt:
+            type: string
+          engineVersion:
+            type: string
+        indexes:
+          - name: by-commitment
+            partition:
+              - commitmentId
+            range:
+              - evaluatedAt
+          - name: by-evaluated
+            range:
+              - evaluatedAt
+      - name: action-proposals
+        attributes:
+          commitmentId:
+            type: string
+          actionKey:
+            type: string
+          payload:
+            type: any
+          proposedBy:
+            type: string
+          status:
+            type: string
+          result:
+            type: any
+          createdAt:
+            type: string
+          decidedBy:
+            type: string
+          decidedAt:
+            type: string
+        indexes:
+          - name: by-status
+            partition:
+              - status
+            range:
+              - createdAt
+          - name: by-commitment
+            partition:
+              - commitmentId
+            range:
+              - createdAt
+      - name: audit-events
+        attributes:
+          entityType:
+            type: string
+          entityId:
+            type: string
+          action:
+            type: string
+          actorAccountId:
+            type: string
+          detail:
+            type: any
+          createdAt:
+            type: string
+        indexes:
+          - name: by-entity
+            partition:
+              - entityId
+            range:
+              - createdAt
+          - name: by-created
+            range:
+              - createdAt
+      - name: sync-state
+        attributes:
+          integration:
+            type: string
+          cursor:
+            type: string
+          lastSyncedAt:
+            type: string
+        indexes:
+          - name: by-integration
+            partition:
+              - integration
+            range:
+              - lastSyncedAt
+      - name: commitment-baselines
+        attributes:
+          commitmentId:
+            type: string
+          promisedTitle:
+            type: string
+          promisedDescription:
+            type: string
+          customerDeadline:
+            type: string
+          scopeSummary:
+            type: string
+          promisedBy:
+            type: string
+          ownerAccountId:
+            type: string
+          sourceRef:
+            type: string
+          sourceUrl:
+            type: string
+          version:
+            type: integer
+          capturedBy:
+            type: string
+        indexes:
+          - name: by-commitment
+            partition:
+              - commitmentId
+            range:
+              - version
+      - name: drift-events
+        attributes:
+          commitmentId:
+            type: string
+          baselineId:
+            type: string
+          kind:
+            type: string
+          severity:
+            type: string
+          summary:
+            type: string
+          details:
+            type: any
+          refs:
+            type: any
+          detectedAt:
+            type: string
+          resolvedAt:
+            type: string
+          resolvedBy:
+            type: string
+        indexes:
+          - name: by-commitment
+            partition:
+              - commitmentId
+            range:
+              - detectedAt
+          - name: by-severity
+            partition:
+              - severity
+            range:
+              - detectedAt
+          - name: by-detected
+            range:
+              - detectedAt
+      - name: recovery-plans
+        attributes:
+          commitmentId:
+            type: string
+          driftEventIds:
+            type: any
+          summary:
+            type: string
+          steps:
+            type: any
+          status:
+            type: string
+          createdBy:
+            type: string
+          approvedBy:
+            type: string
+          approvedAt:
+            type: string
+        indexes:
+          - name: by-commitment
+            partition:
+              - commitmentId
+            range:
+              - status
+          - name: by-status
+            partition:
+              - status
+            range:
+              - commitmentId
+
+modules:
+  # ---------- Product modules ----------
+  jira:globalPage:
+    - key: promise-ledger-page
+      resource: promise-ledger-ui
+      title: PromiseLedger
+      icon: ./resources/icon.svg
+      resolver:
+        function: ui-resolver
+
+  jira:issuePanel:
+    - key: promise-ledger-issue-panel
+      resource: promise-ledger-ui
+      title: PromiseLedger
+      icon: ./resources/icon.svg
+      resolver:
+        function: ui-resolver
+
+  confluence:globalPage:
+    - key: promise-ledger-confluence-page
+      resource: promise-ledger-ui
+      title: PromiseLedger
+      icon: ./resources/icon.svg
+      resolver:
+        function: ui-resolver
+
+  # ---------- Backend functions ----------
+  # ---------- Rovo actions ----------
+  # Input names should match the payload fields consumed by the corresponding handlers.
+  action:
+    - key: get-commitment
+      name: Get commitment
+      function: fn-get-commitment
+      actionVerb: GET
+      description: Retrieve a commitment and its Promise Passport details by commitment ID.
+      inputs:
+        commitmentId:
+          title: Commitment ID
+          type: string
+          required: true
+          description: The unique PromiseLedger commitment identifier.
+
+    - key: search-commitments
+      name: Search commitments
+      function: fn-search-commitments
+      actionVerb: GET
+      description: Search PromiseLedger commitments using text and optional account,
+        status, or risk filters.
+      inputs:
+        query:
+          title: Search query
+          type: string
+          required: false
+          description: Text to search for in commitment titles or descriptions.
+        accountId:
+          title: Account ID
+          type: string
+          required: false
+          description: Optional PromiseLedger account identifier to filter results.
+        status:
+          title: Status
+          type: string
+          required: false
+          description: Optional commitment status filter.
+        riskLevel:
+          title: Risk level
+          type: string
+          required: false
+          description: Optional risk level filter.
+
+    - key: get-account-risks
+      name: Get account risks
+      function: fn-get-account-risks
+      actionVerb: GET
+      description: Retrieve elevated or active commitment risks for an account.
+      inputs:
+        accountId:
+          title: Account ID
+          type: string
+          required: false
+          description: Optional PromiseLedger account identifier; omit to request a
+            broader risk overview if supported by the handler.
+
+    - key: explain-risk
+      name: Explain commitment risk
+      function: fn-explain-risk
+      actionVerb: GET
+      description: Explain the deterministic risk rating and evidence for a commitment.
+      inputs:
+        commitmentId:
+          title: Commitment ID
+          type: string
+          required: true
+          description: The unique PromiseLedger commitment identifier.
+
+    - key: list-related-work
+      name: List related work
+      function: fn-list-related-work
+      actionVerb: GET
+      description: Retrieve Jira and other linked work items associated with a commitment.
+      inputs:
+        commitmentId:
+          title: Commitment ID
+          type: string
+          required: true
+          description: The unique PromiseLedger commitment identifier.
+
+    - key: propose-follow-up
+      name: Propose follow-up work
+      function: fn-propose-follow-up
+      actionVerb: CREATE
+      description: Create a pending proposal for Jira follow-up work; do not create
+        the Jira issue before approval.
+      inputs:
+        commitmentId:
+          title: Commitment ID
+          type: string
+          required: true
+          description: The commitment that needs follow-up work.
+        title:
+          title: Follow-up title
+          type: string
+          required: true
+          description: A concise title for the proposed Jira task.
+        description:
+          title: Follow-up description
+          type: string
+          required: false
+          description: Details and acceptance criteria for the proposed task.
+        dueAt:
+          title: Due date
+          type: string
+          required: false
+          description: Optional due date in ISO 8601 format.
+        assigneeAccountId:
+          title: Assignee account ID
+          type: string
+          required: false
+          description: Optional Atlassian account ID of the proposed assignee.
+
+    - key: prepare-customer-update
+      name: Prepare customer update
+      function: fn-prepare-update
+      actionVerb: CREATE
+      description: Prepare a customer-facing update grounded in verified commitment
+        evidence and submit it for human approval.
+      inputs:
+        commitmentId:
+          title: Commitment ID
+          type: string
+          required: true
+          description: The commitment the customer update is about.
+
+    - key: approve-action
+      name: Approve proposed action
+      function: fn-approve-action
+      actionVerb: UPDATE
+      description: Record an explicit human approval or rejection for a pending action
+        proposal.
+      inputs:
+        proposalId:
+          title: Proposal ID
+          type: string
+          required: true
+          description: The pending PromiseLedger action proposal identifier.
+        decision:
+          title: Decision
+          type: string
+          required: true
+          description: The human decision, such as approve or reject.
+        reason:
+          title: Decision reason
+          type: string
+          required: false
+          description: Optional reason or audit note for the decision.
+
+    - key: execute-approved-action
+      name: Execute approved action
+      function: fn-execute-approved
+      actionVerb: TRIGGER
+      description: Execute an action proposal only after its approval has been verified.
+      inputs:
+        proposalId:
+          title: Proposal ID
+          type: string
+          required: true
+          description: The identifier of the approved action proposal.
+
+    - key: verify-delivery
+      name: Verify delivery
+      function: fn-verify-delivery
+      actionVerb: GET
+      description: Check linked work and evidence to determine whether a commitment's
+        promised outcome is fulfilled.
+      inputs:
+        commitmentId:
+          title: Commitment ID
+          type: string
+          required: true
+          description: The unique PromiseLedger commitment identifier.
+
+    - key: investigate-drift
+      name: Investigate commitment drift
+      function: fn-investigate-drift
+      actionVerb: GET
+      description: Investigate changes between a commitment's original promise
+        baseline and its current state.
+      inputs:
+        commitmentId:
+          title: Commitment ID
+          type: string
+          required: true
+          description: The unique PromiseLedger commitment identifier.
+
+    - key: get-customer-exposure
+      name: Get customer exposure
+      function: fn-get-exposure
+      actionVerb: GET
+      description: Summarize commitment exposure and delivery risk for a customer account.
+      inputs:
+        accountId:
+          title: Account ID
+          type: string
+          required: true
+          description: The PromiseLedger account identifier.
+
+    - key: propose-recovery-plan
+      name: Propose recovery plan
+      function: fn-propose-recovery
+      actionVerb: CREATE
+      description: Create a recovery plan proposal for commitment drift or delivery
+        risk; require human approval before execution.
+      inputs:
+        commitmentId:
+          title: Commitment ID
+          type: string
+          required: true
+          description: The commitment requiring a recovery plan.
+
+    - key: investigate-relationships
+      name: Investigate relationships
+      function: fn-investigate-links
+      actionVerb: GET
+      description: Investigate Teamwork Graph relationships relevant to a commitment
+        and its linked work.
+      inputs:
+        commitmentId:
+          title: Commitment ID
+          type: string
+          required: true
+          description: The unique PromiseLedger commitment identifier.
+
+  function:
+    # Single resolver entrypoint for all Custom UI invoke() calls.
+    # Dispatches to entrypoints/resolvers/* by key.
+    - key: ui-resolver
+      handler: index.uiResolver
+
+    # Rovo actions (also exposed via rovo:mcp) each map to a function.
+    - key: fn-get-commitment
+      handler: index.getCommitmentAction
+    - key: fn-search-commitments
+      handler: index.searchCommitmentsAction
+    - key: fn-get-account-risks
+      handler: index.getAccountRisksAction
+    - key: fn-explain-risk
+      handler: index.explainRiskAction
+    - key: fn-list-related-work
+      handler: index.listRelatedWorkAction
+    - key: fn-propose-follow-up
+      handler: index.proposeFollowUpAction
+    - key: fn-prepare-update
+      handler: index.prepareCustomerUpdateAction
+    - key: fn-approve-action
+      handler: index.approveAction
+    - key: fn-execute-approved
+      handler: index.executeApprovedAction
+    - key: fn-verify-delivery
+      handler: index.verifyDeliveryAction
+    - key: fn-investigate-drift
+      handler: index.investigateDriftAction
+    - key: fn-get-exposure
+      handler: index.getCustomerExposureAction
+    - key: fn-propose-recovery
+      handler: index.proposeRecoveryPlanAction
+    - key: fn-investigate-links
+      handler: index.investigateRelationshipsAction
+
+    # Event handlers
+    - key: jira-issue-updated
+      handler: index.jiraIssueUpdated
+    - key: jira-issue-created
+      handler: index.jiraIssueCreated
+    - key: daily-reconcile
+      handler: index.scheduledReconciliation
+
+  scheduledTrigger:
+    - key: nightly-reconciliation
+      function: daily-reconcile
+      interval: day
+
+  # ---------- Atlassian product events ----------
+  trigger:
+    - key: on-issue-updated
+      events:
+        - avi:jira:updated:issue
+      function: jira-issue-updated
+    - key: on-issue-created
+      events:
+        - avi:jira:created:issue
+      function: jira-issue-created
+
+  # ---------- Rovo: AI colleague ----------
+  rovo:agent:
+    - key: promise-keeper
+      name: PromiseKeeper
+      description: >-
+        PromiseLedger's AI colleague. Monitors business promises, investigates
+        delivery risk and helps teams take accountable action.
+      prompt: resource:rovo-prompt;promise-keeper-prompt.md
+      actions:
+        - get-commitment
+        - search-commitments
+        - get-account-risks
+        - explain-risk
+        - list-related-work
+        - propose-follow-up
+        - prepare-customer-update
+        - verify-delivery
+        - investigate-drift
+        - get-customer-exposure
+        - propose-recovery-plan
+        - investigate-relationships
+        - approve-action
+        - execute-approved-action
+      skills:
+        - skill-identify-at-risk
+        - skill-investigate-commitment
+        - skill-prepare-customer-update
+        - skill-create-follow-up
+        - skill-verify-delivery
+
+  rovo:skill:
+    - key: skill-identify-at-risk
+      source:
+        dir: skills/identify-at-risk
+      dependencies:
+        tools:
+          - get-account-risks
+          - explain-risk
+          - get-commitment
+
+    - key: skill-investigate-commitment
+      source:
+        dir: skills/investigate-commitment
+      dependencies:
+        tools:
+          - get-commitment
+          - search-commitments
+          - explain-risk
+          - list-related-work
+          - investigate-drift
+          - get-customer-exposure
+          - investigate-relationships
+
+    - key: skill-prepare-customer-update
+      source:
+        dir: skills/prepare-customer-update
+      dependencies:
+        tools:
+          - get-commitment
+          - explain-risk
+          - list-related-work
+          - prepare-customer-update
+
+    - key: skill-create-follow-up
+      source:
+        dir: skills/create-follow-up
+      dependencies:
+        tools:
+          - get-commitment
+          - explain-risk
+          - list-related-work
+          - propose-follow-up
+          - execute-approved-action
+
+    - key: skill-verify-delivery
+      source:
+        dir: skills/verify-delivery
+      dependencies:
+        tools:
+          - get-commitment
+          - list-related-work
+          - verify-delivery
+  # ---------- Rovo MCP: external AI client interoperability ----------
+  # One module only. Exposes selected rovo actions as MCP tools. Admins enable
+  # external access per-site; clients connect via OAuth 2.1.
+  rovo:mcp:
+    - key: promiseledger-mcp
+      name: PromiseLedger
+      tools:
+        - search-commitments
+        - get-commitment
+        - get-account-risks
+        - explain-risk
+        - list-related-work
+        - propose-follow-up
+        - verify-delivery
+        - investigate-drift
+        - get-customer-exposure
+        - propose-recovery-plan
+
+resources:
+  - key: promise-ledger-ui
+    path: static/promise-ledger-ui/dist
+    tunnel:
+      port: 3000
+  - key: rovo-prompt
+    path: resources/rovo
+
+permissions:
+  scopes:
+    # Jira — read work items, users, projects for evidence + related work
+    - read:jira-work
+    - read:jira-user
+    - read:project:jira
+    - write:jira-work # required to create approved follow-up issues
+    # Confluence — read pages for evidence
+    - read:confluence-content.summary
+    - read:confluence-content.all
+    - read:confluence-space.summary
+    # Teamwork Graph — read-only relationship enrichment
+    - read:graph:issue:jira
+    - read:graph:page:confluence
+    - read:graph:user:atlassian
+    # Forge storage / user identity
+    - read:confluence-user
+    - storage:app
+    - read:app-system-token # placeholder-guarded; remove if lint flags

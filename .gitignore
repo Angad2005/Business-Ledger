@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+**/node_modules/
+dist/
+build/
+**/dist/
+**/build/
+
+# Forge
+.forge/
+.forgeignore
+
+# Env / secrets — never commit real values
+.env
+.env.local
+.env.*.local
+
+# AI context output (regenerate with npm run context:map)
+.ai/context/active-task.md
+.ai/context/context-manifest.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

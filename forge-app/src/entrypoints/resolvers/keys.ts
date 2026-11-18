@@ -1,0 +1,37 @@
+/**
+ * Resolver keys — must match the Custom UI bridge in
+ * static/promise-ledger-ui/src/services/forge-bridge/keys.ts
+ */
+export const RESOLVER_KEYS = {
+  dashboard: "getDashboard",
+  commitmentGet: "getCommitmentPassport",
+  commitmentList: "listCommitments",
+  commitmentCreate: "createCommitment",
+  commitmentUpdate: "updateCommitment",
+  commitmentSetStatus: "setCommitmentStatus",
+  candidateExtract: "extractCandidates",
+  evidenceList: "listEvidence",
+  evidenceAttach: "attachEvidence",
+  accountUpsert: "upsertAccount",
+  accountOverview: "getAccountOverview",
+  riskExplain: "explainRisk",
+  riskEvaluate: "evaluateRisk",
+  actionListPending: "listPendingActions",
+  actionApprove: "approveActionProposal",
+  actionReject: "rejectActionProposal",
+  actionExecute: "executeActionProposal",
+  graphRelations: "getGraphRelations",
+  passport: "getPromisePassport",
+  baselineCapture: "captureBaseline",
+  driftDetect: "detectDrift",
+  driftList: "listDriftEvents",
+  driftRadar: "getDriftRadar",
+  recoveryGenerate: "generateRecoveryPlan",
+  recoveryList: "listRecoveryPlans",
+  recoveryDecide: "decideRecoveryPlan",
+  exposure: "getAccountExposure",
+  investigate: "investigateCommitment",
+  issuePanel: "getIssuePanel",
+  actionList: "listActionProposals",
+  seedDemo: "seedDemoData",
+} as const;

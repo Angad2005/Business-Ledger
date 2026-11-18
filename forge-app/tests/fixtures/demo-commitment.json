@@ -1,0 +1,36 @@
+{
+  "commitment": {
+    "id": "cmp_demo_1",
+    "title": "Deliver revised onboarding workflow",
+    "description": "Revised onboarding workflow for Acme Corporation",
+    "accountId": "acc_acme",
+    "ownerAccountId": "user_lead",
+    "promisedBy": "user_lead",
+    "dueAt": "2026-11-20T00:00:00.000Z",
+    "status": "active",
+    "evidenceIds": ["evd_1"],
+    "relatedWorkIds": ["ONB-142"],
+    "sourceRef": "jira:ONB-142",
+    "sourceUrl": "https://example.atlassian.net/browse/ONB-142",
+    "createdBy": "user_lead",
+    "version": 3,
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "updatedAt": "2026-11-04T00:00:00.000Z"
+  },
+  "jiraIssue": {
+    "key": "ONB-142",
+    "summary": "We will deliver the revised onboarding workflow to Acme by November 20",
+    "status": "Blocked",
+    "statusCategory": "indeterminate",
+    "assigneeAccountId": "user_dev",
+    "dueAt": "2026-11-25",
+    "projectKey": "ONB",
+    "url": "https://example.atlassian.net/browse/ONB-142",
+    "isBlocked": true
+  },
+  "confluencePage": {
+    "pageId": "987654",
+    "title": "Acme onboarding — delivery decisions",
+    "excerpt": "We promise to deliver the revised onboarding workflow by November 20. Decision: phased rollout approved."
+  }
+}

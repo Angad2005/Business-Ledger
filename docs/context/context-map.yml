@@ -1,0 +1,143 @@
+version: 1
+
+common:
+  - AGENTS.md
+  - docs/context/INDEX.md
+  - docs/architecture/system-overview.md
+
+scopes:
+
+  passport:
+    docs:
+      - docs/context/modules/promise-passport.md
+      - docs/domain/commitment-lifecycle.md
+      - docs/domain/evidence-model.md
+    paths:
+      - forge-app/src/domain/commitments/**
+      - forge-app/src/domain/evidence/**
+      - forge-app/src/domain/related-work/**
+      - forge-app/src/application/commitments/**
+      - forge-app/src/application/evidence/**
+      - forge-app/src/ports/commitment.repository.ts
+      - forge-app/src/ports/evidence.repository.ts
+      - forge-app/src/ports/related-work.repository.ts
+      - forge-app/src/adapters/storage/**
+    tests:
+      - forge-app/tests/unit/domain/**
+      - forge-app/tests/unit/application/**
+
+  risk-engine:
+    docs:
+      - docs/context/modules/risk-engine.md
+      - docs/domain/risk-rules.md
+    paths:
+      - forge-app/src/domain/risk/**
+      - forge-app/src/application/risk/**
+      - forge-app/src/domain/commitments/**
+      - forge-app/src/domain/related-work/**
+    tests:
+      - forge-app/tests/unit/domain/risk-engine.test.ts
+
+  jira:
+    docs:
+      - docs/context/modules/jira-adapter.md
+      - docs/integrations/jira.md
+      - docs/security/scopes.md
+    paths:
+      - forge-app/src/adapters/atlassian/jira/**
+      - forge-app/src/ports/jira.gateway.ts
+      - forge-app/src/entrypoints/events/**
+    tests:
+      - forge-app/tests/integration/jira/**
+
+  confluence:
+    docs:
+      - docs/context/modules/confluence-adapter.md
+      - docs/integrations/confluence.md
+    paths:
+      - forge-app/src/adapters/atlassian/confluence/**
+      - forge-app/src/ports/confluence.gateway.ts
+
+  teamwork-graph:
+    docs:
+      - docs/context/modules/teamwork-graph.md
+      - docs/integrations/teamwork-graph.md
+    paths:
+      - forge-app/src/adapters/atlassian/teamwork-graph/**
+      - forge-app/src/ports/teamwork-graph.gateway.ts
+      - forge-app/src/entrypoints/resolvers/dashboard.resolver.ts
+
+  rovo:
+    docs:
+      - docs/context/modules/promise-keeper.md
+      - docs/integrations/rovo-agent.md
+    paths:
+      - forge-app/src/entrypoints/rovo-actions/**
+      - forge-app/src/application/**
+      - forge-app/resources/rovo/**
+      - forge-app/skills/**
+
+  mcp:
+    docs:
+      - docs/context/modules/mcp-tools.md
+      - docs/integrations/mcp.md
+    paths:
+      - forge-app/src/entrypoints/rovo-actions/**
+      - forge-app/src/application/**
+      - forge-app/manifest.yml
+
+  dashboard:
+    docs:
+      - docs/context/modules/dashboard.md
+    paths:
+      - forge-app/static/promise-ledger-ui/**
+      - forge-app/src/entrypoints/resolvers/**
+
+  action-orchestration:
+    docs:
+      - docs/context/modules/action-orchestration.md
+      - docs/domain/action-approval.md
+    paths:
+      - forge-app/src/domain/actions/**
+      - forge-app/src/application/actions/**
+      - forge-app/src/ports/action-proposal.repository.ts
+      - forge-app/src/adapters/storage/forge-action-proposal.repository.ts
+
+  accounts:
+    docs:
+      - docs/product/personas.md
+    paths:
+      - forge-app/src/domain/accounts/**
+      - forge-app/src/application/accounts/**
+      - forge-app/src/ports/account.repository.ts
+
+  drift-radar:
+    docs:
+      - docs/context/modules/drift-radar.md
+      - docs/domain/promise-drift.md
+      - docs/decisions/ADR-0007-drift-radar-and-recovery.md
+    paths:
+      - forge-app/src/domain/baselines/**
+      - forge-app/src/domain/drift/**
+      - forge-app/src/domain/recovery/**
+      - forge-app/src/domain/accounts/account-exposure.ts
+      - forge-app/src/application/drift/**
+      - forge-app/src/application/recovery/**
+      - forge-app/src/application/accounts/account-exposure-service.ts
+      - forge-app/src/ports/baseline.repository.ts
+      - forge-app/src/ports/drift.repository.ts
+      - forge-app/src/ports/recovery.repository.ts
+      - forge-app/src/adapters/storage/forge-baseline.repository.ts
+      - forge-app/src/adapters/storage/forge-drift.repository.ts
+      - forge-app/src/adapters/storage/forge-recovery.repository.ts
+    tests:
+      - forge-app/tests/unit/domain/drift-detectors.test.ts
+
+  forge-manifest:
+    docs:
+      - docs/architecture/forge-deployment-model.md
+      - docs/security/scopes.md
+    paths:
+      - forge-app/manifest.yml
+      - forge-app/src/index.ts
+      - forge-app/src/container.ts

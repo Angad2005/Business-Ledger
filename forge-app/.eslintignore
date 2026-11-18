@@ -1,0 +1,2 @@
+# Ignore generated Vite production builds
+static/promise-ledger-ui/dist/

@@ -1,0 +1,28 @@
+{
+  "name": "promise-ledger-forge-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PromiseLedger Forge backend: resolvers, Rovo actions, events, domain, adapters",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "deploy": "set -a; [ -f ../.env ] && . ../.env; set +a; forge deploy -e development",
+    "tunnel": "set -a; [ -f ../.env ] && . ../.env; set +a; forge tunnel"
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/events": "^2.0.0",
+    "@forge/kvs": "^2.1.2",
+    "@forge/resolver": "^1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}
