@@ -6,6 +6,15 @@ app:
   id: ari:cloud:ecosystem::app/2845b1f6-4a82-4547-a890-22e1149428f2
   runtime:
     name: nodejs22.x
+  rovo:
+    tag: pledger
+    description: Tracks business promises, detects drift, coordinates approved recovery.
+    keywords:
+      - commitments
+      - promises
+      - drift
+      - risk
+      - recovery
   storage:
     entities:
       - name: commitments
@@ -334,6 +343,7 @@ modules:
 
   confluence:globalPage:
     - key: promise-ledger-confluence-page
+      route: promise-ledger
       resource: promise-ledger-ui
       title: PromiseLedger
       icon: ./resources/icon.svg

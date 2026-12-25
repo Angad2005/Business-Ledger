@@ -1,11 +1,20 @@
-import { invoke } from "@forge/bridge";
 import { RESOLVER_KEYS } from "./keys";
+import { getLocalPreviewResponse } from "./local-preview";
 
-/**
- * Typed bridge to Forge resolvers. Every call goes through the single
- * `ui-resolver` function, which authorizes and delegates server-side.
- */
+/** Use read-only sample responses outside Jira and the Forge resolver inside it. */
+export function isLocalPreview(): boolean {
+  return typeof window !== "undefined" && window.self === window.top;
+}
+
+export async function getForgeContext() {
+  if (isLocalPreview()) return null;
+  const { view } = await import("@forge/bridge");
+  return view.getContext();
+}
+
 export async function call<T = unknown>(key: string, payload: Record<string, unknown> = {}): Promise<T> {
+  if (isLocalPreview()) return getLocalPreviewResponse(key, payload) as T;
+  const { invoke } = await import("@forge/bridge");
   return (await invoke(key, payload)) as T;
 }
 

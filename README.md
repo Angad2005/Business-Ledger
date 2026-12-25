@@ -83,28 +83,45 @@ npm run deploy   # deploys forge-app to development
 npm run tunnel   # starts forge tunnel with .env credentials
 ```
 
-## Run
+## Local development
 
-The app is already deployed and installed on your Jira developer site — no
-re-install needed. Everyday workflow:
+The Forge Custom UI is served locally only while developing. Opening the Vite
+URL directly shows a read-only preview with sample data; Forge actions require
+the app to be opened inside Jira. In production, Forge serves the built UI from
+the deployed app and does not depend on your computer or a local tunnel.
 
 ```bash
-# Only if UI code changed — rebuild the Custom UI bundle
-cd forge-app/static/promise-ledger-ui
-npm install && npm run build
-cd ../../..
+# Rebuild the Custom UI bundle from the repository root
+npm run build --workspace=forge-app/static/promise-ledger-ui
 
-# Start the local tunnel (live-reloads resolvers) and keep it running
-cd forge-app
-forge tunnel
+# Terminal 1 — serve the Custom UI on the manifest's tunnel port, 3000
+npm run ui:dev
 ```
 
-Then open your Jira site and use **PromiseLedger** from the sidebar / issue
-panel / Rovo chat.
+```bash
+# Terminal 2 — start the Forge tunnel and keep it running
+npm run tunnel
+```
 
-> Changes to `manifest.yml`, scopes or storage entities still need a redeploy:
-> `forge deploy -e development` (then `forge install -e development` only if
-> the install itself changed).
+> If the page stays on “Loading…”, one possible cause is that nothing is
+> listening on port 3000 — `forge tunnel` only proxies to it, it does not start
+> the UI dev server. See the troubleshooting runbook for other checks.
+
+Open the Jira site where the `development` environment is installed and use
+**PromiseLedger** from the sidebar / issue panel / Rovo chat. If the dashboard
+still waits there, it displays tunnel/resolver checks. The dashboard reads
+Forge storage and does **not** make a Jira REST request; test Jira access from
+**Commitment Inbox** by extracting a known issue (for example,
+`jira PROJECT-123`).
+
+For detailed checks, see [local development](docs/runbooks/local-development.md)
+and [troubleshooting](docs/runbooks/troubleshooting.md).
+
+> After changing `manifest.yml` (especially scopes or product modules), run
+> `npm run deploy` and upgrade the existing site installation with
+> `forge install --upgrade -e development --site <your-site>.atlassian.net`
+> from `forge-app/`. Scope changes require the site admin to approve the updated
+> permissions.
 
 ### Fresh install (new environment only)
 
@@ -113,10 +130,14 @@ If you ever need to set up a different environment from scratch:
 ```bash
 forge login
 npm install
-cd forge-app/static/promise-ledger-ui && npm install && npm run build && cd ../../..
-cd forge-app && forge deploy -e development && forge install -e development
-forge tunnel
+npm run build
+npm run deploy
+cd forge-app
+forge install -e development --site <your-site>.atlassian.net
 ```
+
+For local development after installation, open two terminals at the repository
+root: run `npm run ui:dev` in one and `npm run tunnel` in the other.
 
 ## Showcase the demo
 

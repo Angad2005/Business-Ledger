@@ -9,11 +9,12 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=forge-app",
+    "ui:dev": "npm run dev --workspace=forge-app/static/promise-ledger-ui",
     "build": "npm run build --workspace=forge-app/static/promise-ledger-ui && npm run build --workspace=forge-app",
     "test": "npm run test --workspace=forge-app",
     "typecheck": "npm run typecheck --workspace=forge-app && npm run typecheck --workspace=forge-app/static/promise-ledger-ui",
     "deploy": "set -a; [ -f .env ] && . ./.env; set +a; cd forge-app && forge deploy -e development",
-    "tunnel": "set -a; [ -f .env ] && . ./.env; set +a; cd forge-app && forge tunnel",
+    "tunnel": "set -a; [ -f .env ] && . ./.env; set +a; cd forge-app && forge tunnel -e development",
     "context:map": "node tools/context-engine/build-project-map.mjs",
     "context:build": "node tools/context-engine/build-context.mjs",
     "context:verify": "node tools/context-engine/verify-context.mjs"

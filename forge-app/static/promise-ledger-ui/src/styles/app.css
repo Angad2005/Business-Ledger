@@ -139,6 +139,17 @@ code {
   min-width: 0;
 }
 
+.pl-preview-banner {
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--pl-border-strong);
+  border-radius: var(--pl-radius-sm);
+  background: var(--pl-amber-soft);
+  color: var(--pl-amber);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 /* ---------- Page header ---------- */
 
 .pl-page-header {

@@ -1,14 +1,13 @@
 import { useEffect } from "react";
 import { RouterProvider } from "react-router-dom";
-import { view } from "@forge/bridge";
 import { router } from "./routes";
-import "./providers";
+import { ErrorBoundary } from "../components/ErrorBoundary";
+import { getForgeContext } from "../services/forge-bridge/bridge";
 
 export default function App() {
   useEffect(() => {
     // If mounted inside a Jira issue panel, automatically navigate to /issue-panel
-    view
-      .getContext()
+    getForgeContext()
       .then((ctx: unknown) => {
         const ext = (ctx as { extension?: { type?: string; issue?: unknown } })?.extension;
         if (ext?.type === "jira:issuePanel" || ext?.issue) {
@@ -22,5 +21,9 @@ export default function App() {
       });
   }, []);
 
-  return <RouterProvider router={router} />;
+  return (
+    <ErrorBoundary>
+      <RouterProvider router={router} />
+    </ErrorBoundary>
+  );
 }

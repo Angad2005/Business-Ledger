@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../services/forge-bridge/bridge";
-import { view } from "@forge/bridge";
+import { getForgeContext } from "../../services/forge-bridge/bridge";
 
 interface PanelCommitment {
   id: string;
@@ -20,7 +20,7 @@ export default function IssuePanelPage() {
   useEffect(() => {
     (async () => {
       try {
-        const ctx = await view.getContext();
+        const ctx = await getForgeContext();
         const key =
           (ctx as { extension?: { issue?: { key?: string } } })?.extension?.issue?.key ??
           new URLSearchParams(window.location.hash.split("?")[1] ?? "").get("issue") ??

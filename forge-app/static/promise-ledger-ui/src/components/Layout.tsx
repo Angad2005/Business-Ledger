@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
+import { isLocalPreview } from "../services/forge-bridge/bridge";
 
 function ThemeToggle() {
   const [dark, setDark] = useState(() => localStorage.getItem("pl-theme") === "dark");
@@ -58,6 +59,11 @@ export default function Layout() {
         <ThemeToggle />
       </aside>
       <main className="pl-main">
+        {isLocalPreview() && (
+          <div className="pl-preview-banner" role="status">
+            Local preview · sample data only · Forge and Jira actions unavailable
+          </div>
+        )}
         <Outlet />
       </main>
     </div>

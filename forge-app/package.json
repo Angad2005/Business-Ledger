@@ -11,7 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "deploy": "set -a; [ -f ../.env ] && . ../.env; set +a; forge deploy -e development",
-    "tunnel": "set -a; [ -f ../.env ] && . ../.env; set +a; forge tunnel"
+    "tunnel": "set -a; [ -f ../.env ] && . ../.env; set +a; forge tunnel -e development"
   },
   "dependencies": {
     "@forge/api": "^5.0.0",
